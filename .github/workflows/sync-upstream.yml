@@ -39,8 +39,8 @@ jobs:
             cp .github/workflows/sync-upstream.yml /tmp/keep/
           fi
 
-          # 对齐上游 development
-          git reset --hard upstream/development
+          # 对齐上游 main
+          git reset --hard upstream/main
 
           # 把 sync-upstream.yml 放回去
           mkdir -p .github/workflows
@@ -55,8 +55,8 @@ jobs:
 
       - name: Sync all branches (可选)
         run: |
-          # 同步所有分支（除 development 外）
-          for branch in $(git branch -r | grep 'upstream/' | grep -v 'upstream/development' | sed 's|upstream/||'); do
+          # 同步所有分支（除 main 外）
+          for branch in $(git branch -r | grep 'upstream/' | grep -v 'upstream/main' | sed 's|upstream/||'); do
             git checkout -B $branch upstream/$branch
             git push origin $branch --force
           done
